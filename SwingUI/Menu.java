@@ -18,7 +18,7 @@ public class Menu {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             // makes a window and names it 
-            JFrame frame = new JFrame("Room Explorer");
+            JFrame frame = new JFrame("Feed a gary");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // center it
 
             // this is to save states between uis
