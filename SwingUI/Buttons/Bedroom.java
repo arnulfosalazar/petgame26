@@ -5,7 +5,7 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 public class Bedroom implements RoomButton {
-    private String BACKGROUND_PATH = path + "/Livingroom.jpg";
+    private String BACKGROUND_PATH = path + "/bedroom.jpeg";
 
     @Override
     public String getBackgroundPath() {
