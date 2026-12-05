@@ -41,4 +41,22 @@ public abstract class Pet{
         return hp;
     }
 
+    public void changeHunger(int amount){
+        hunger+=amount;
+        if(hunger>100) {
+            hunger=100;
+        } else if(hunger<0) {
+            hunger=0;
+        }
+    }
+
+     public void changeHappiness(int amount){
+        happiness+=amount;
+        if(happiness>100) {
+            happiness=100;
+        } else if(happiness<0) {
+            happiness=0;
+        }
+    }
+
 }

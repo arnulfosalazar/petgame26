@@ -18,4 +18,20 @@ public int getPrice(){
 }
 
 
+
+}
+
+// for the different food gary can eat
+// each one got different name and price
+//maybe add happiness to one?
+class snailFood extends Food{
+    public snailFood(String name,int price){
+        super("Snail Food",15);
+    }
+}
+
+class kelpTreat extends Food{
+    public kelpTreat(String name,int price){
+        super("Kelp Treat",20);
+    }
 }
