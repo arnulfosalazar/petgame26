@@ -1,7 +1,8 @@
+//this is for the different foods gary can eat
 public abstract class Food{
 
 private String name;
-private int price;
+private int price; 
 
 public Food(String name,int price){
     this.name=name;
@@ -15,4 +16,6 @@ public String getName(){
 public int getPrice(){
     return price;
 }
+
+
 }
