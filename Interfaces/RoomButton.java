@@ -1,9 +1,12 @@
 package Interfaces;
 
 import javax.swing.JPanel;
-import java.util.function.Consumer;
 
 public interface RoomButton {
-    String getRoomName();
-    JPanel createRoomPanel(Consumer<String> navigateTo);
+    String path = "Assets/Backgrounds"; // give it to every class to help with the path finding
+    // I had a file say "assets/baCkgrounds" and another "Assets/backgrounds", 
+    // so this will help control the path FROM ONE central point
+
+    String getBackgroundPath();
+    void buildRoomContents(JPanel centerPanel);
 }
