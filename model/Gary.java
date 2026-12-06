@@ -1,6 +1,8 @@
 package model;
 
-public class Gary {
-    
+public class Gary extends Pet {
+    public Gary() { super("Gary"); }
+
+    @Override
+    public String speak() { return "Meow."; }
 }
-// i got no clue what we doing in here ima be honest
