@@ -1,10 +1,10 @@
 package SwingUI.Buttons;
 
-import Interfaces.RoomButton;
+import Interfaces.Room;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
-public class Bathroom implements RoomButton {
+public class Bathroom implements Room {
     private String BACKGROUND_PATH = path + "/bathroom.jpg";
 
     @Override

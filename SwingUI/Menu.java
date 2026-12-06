@@ -1,6 +1,6 @@
 package SwingUI;
 
-import Interfaces.RoomButton;
+import Interfaces.Room;
 import SwingUI.Buttons.Bathroom;
 import SwingUI.Buttons.Bedroom;
 import SwingUI.Buttons.LivingRoom;
@@ -27,30 +27,31 @@ public class Menu {
             frame.setLayout(new BorderLayout());
 
             // this is to save states between uis
-            // instead of recreating we just switch between layouts
+            // instead of recreating we just switch between panels we create
             CardLayout cardLayout = new CardLayout();
             JPanel cardContainer = new JPanel(cardLayout);
 
             JPanel navBar = new JPanel();
 
-            // store buttons in a hashmap and create its button based on that
-            Map<String, RoomButton> rooms = new HashMap<>();
+            // store room names in a hashmap and create its buttons based on that (in the loop)
+            Map<String, Room> rooms = new HashMap<>();
             rooms.put("Bathroom", new Bathroom());
             rooms.put("Bedroom", new Bedroom());
             rooms.put("Living Room", new LivingRoom());
 
-            for (Map.Entry<String, RoomButton> entry : rooms.entrySet()) {
+            for (Map.Entry<String, Room> entry : rooms.entrySet()) {
                 String roomName = entry.getKey();
-                RoomButton room = entry.getValue();
+                Room room = entry.getValue();
 
-                // create the background using its path
+                // create the background using its path from the room class
                 JPanel mainPanel = new createBackground(room.getBackgroundPath(), new BorderLayout(10, 10));
 
+                // tell them where they are (living room, bedroom, etc)
                 JLabel title = new JLabel(roomName, JLabel.CENTER);
                 title.setForeground(Color.WHITE);
                 mainPanel.add(title, BorderLayout.NORTH);
 
-                // create the rooms and their required buttons
+                // load all the ui components the room is supposed to have 
                 JPanel centerPanel = new JPanel();
                 centerPanel.setOpaque(false);
                 room.buildRoomContents(centerPanel);
@@ -72,7 +73,6 @@ public class Menu {
             frame.add(cardContainer, BorderLayout.CENTER);
             frame.add(navBar, BorderLayout.SOUTH);
 
-            frame.add(cardContainer);
             frame.setSize(450, 300);
             frame.setLocationRelativeTo(null);
             frame.setVisible(true);
