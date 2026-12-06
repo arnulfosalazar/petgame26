@@ -3,6 +3,9 @@ package SwingUI.Buttons;
 import Interfaces.Room;
 import javax.swing.JButton;
 import javax.swing.JPanel;
+import model.GameConfig;
+import model.Pet;
+import model.Player;
 
 public class Bathroom implements Room {
     private String BACKGROUND_PATH = path + "/bathroom.jpg";
@@ -13,9 +16,12 @@ public class Bathroom implements Room {
     }
 
     @Override
-    public void buildRoomContents(JPanel centerPanel) {
-        JButton lampBtn = new JButton("Turn On Lamp");
-        lampBtn.addActionListener(e -> System.out.println("The Bathroom lamp is on."));
-        centerPanel.add(lampBtn);
+    public void buildRoomContents(JPanel centerPanel, Pet pet, Player player, Runnable refresh) {
+        JButton bathBtn = new JButton("Give Bath");
+        bathBtn.addActionListener(e -> {
+            pet.changeClean(GameConfig.BATH_BONUS);
+            refresh.run();
+        });
+        centerPanel.add(bathBtn);
     }
 }
