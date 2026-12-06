@@ -1,12 +1,12 @@
 package Interfaces;
 
 import javax.swing.JPanel;
+import model.Pet;
+import model.Player;
 
 public interface Room {
-    String path = "Assets/Backgrounds"; // give it to every class that implements this interface to help with the path finding
-    // I had a file say "assets/baCkgrounds" and another "Assets/backgrounds", 
-    // so this will help control the path FROM ONE central point
+    String path = "Assets/Backgrounds";
 
     String getBackgroundPath();
-    void buildRoomContents(JPanel centerPanel);
+    void buildRoomContents(JPanel centerPanel, Pet pet, Player player, Runnable refresh);
 }
