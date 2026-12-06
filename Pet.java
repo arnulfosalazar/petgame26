@@ -1,3 +1,4 @@
+
 public abstract class Pet{
     //gary
     private String name;
@@ -40,7 +41,10 @@ public abstract class Pet{
     public int getHp(){
         return hp;
     }
-
+    // done to avoid hunger going above 100 or below 0
+    // will chagne hunger depending on the food
+    //thinking of doing composition by puting this in food to change hunger 
+    // and maybe hapiness depending on the food
     public void changeHunger(int amount){
         hunger+=amount;
         if(hunger>100) {
@@ -49,7 +53,7 @@ public abstract class Pet{
             hunger=0;
         }
     }
-
+        // done to avoid happiness going above 100 or below 0
      public void changeHappiness(int amount){
         happiness+=amount;
         if(happiness>100) {
@@ -58,5 +62,7 @@ public abstract class Pet{
             happiness=0;
         }
     }
+
+
 
 }
