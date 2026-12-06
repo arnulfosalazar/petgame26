@@ -1,26 +1,18 @@
 package model;
 
-public abstract class Pet{
-    //gary
+public abstract class Pet {
+
+    public static final int MAX_STAT = 100; //STATIC constant
+    private static int petCount = 0;
+
     private String name;
-    //see if gary is hungry or not 
-    private int hunger;
-    //1-100 how happy is gary
-    private int happiness;
-    //is gary too tired to do anything 
-    private int stamina;
-    //how dirty is gary
-    private int clean;
-    //garys health
-    private int hp;
+ 
+    private int hunger, happiness, stamina, clean; //Stats
     
     public Pet(String name){
-        this.name=name;
-        hunger=100;
-        happiness=100;
-        stamina=100;
-        clean=100;
-        hp=100;
+        this.name = name;
+        hunger = happiness = stamina = clean = MAX_STAT; //Setting max
+        petCount++;
     }
     //the getters
     public String getName(){
