@@ -24,33 +24,35 @@ public class Menu {
         SwingUtilities.invokeLater(() -> {
             // makes a window and names it
             JFrame frame = new JFrame("Feed a gary");
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // make sure java stops running when frame is closed
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             frame.setLayout(new BorderLayout());
 
-            // the game objects: one Gary and one player, shared by every room
+            // the game objects: one Gary, one player, and one Gary sprite shared by every room
             Gary gary = new Gary();
             Player player = new Player();
+            sprite garySprite = new sprite(sprite.IDLE_IMAGE, sprite.DEFAULT_X, sprite.DEFAULT_Y, 0.13, 0.23);
+
+            // CardLayout holds all room panels so we can switch without recreating them
+            CardLayout cardLayout = new CardLayout();
+            JPanel cardContainer = new JPanel(cardLayout);
 
             // status bar at the top showing Gary's stats and the coins
             JLabel statusLabel = new JLabel("", JLabel.CENTER);
-            Runnable refresh = () -> statusLabel.setText(
-                "Hunger: " + gary.getHunger()
-                + "   Happy: " + gary.getHappiness()
-                + "   Stamina: " + gary.getStamina()
-                + "   Clean: " + gary.getClean()
-                + "   Coins: " + player.getCoins());
+            Runnable refresh = () -> {
+                statusLabel.setText(
+                    "Hunger: " + gary.getHunger()
+                    + "   Happy: " + gary.getHappiness()
+                    + "   Stamina: " + gary.getStamina()
+                    + "   Clean: " + gary.getClean()
+                    + "   Coins: " + player.getCoins());
+                cardContainer.repaint(); // redraws Gary whenever stats or coordinates change
+            };
             refresh.run(); // show the starting numbers
             frame.add(statusLabel, BorderLayout.NORTH);
-
-            // this is to save states between uis
-            // instead of recreating we just switch between panels we create
-            CardLayout cardLayout = new CardLayout();
-            JPanel cardContainer = new JPanel(cardLayout);
 
             JPanel navBar = new JPanel();
 
             // store room names in a map and create its buttons based on that (in the loop)
-            // LinkedHashMap keeps the rooms in the order we add them
             Map<String, Room> rooms = new LinkedHashMap<>();
             rooms.put("Bathroom", new Bathroom());
             rooms.put("Bedroom", new Bedroom());
@@ -60,8 +62,9 @@ public class Menu {
                 String roomName = entry.getKey();
                 Room room = entry.getValue();
 
-                // create the background using its path from the room class
-                JPanel mainPanel = new createBackground(room.getBackgroundPath(), new BorderLayout(10, 10));
+                // create the background using its path from the room class and attach Gary's sprite
+                createRoomImage mainPanel = new createRoomImage(room.getBackgroundPath(), new BorderLayout(10, 10));
+                mainPanel.setCharacter(garySprite);
 
                 // tell them where they are (living room, bedroom, etc)
                 JLabel title = new JLabel(roomName, JLabel.CENTER);
@@ -69,10 +72,9 @@ public class Menu {
                 mainPanel.add(title, BorderLayout.NORTH);
 
                 // load all the ui components the room is supposed to have
-                // the room gets Gary, the player, and the refresh callback
                 JPanel centerPanel = new JPanel();
                 centerPanel.setOpaque(false);
-                room.buildRoomContents(centerPanel, gary, player, refresh);
+                room.buildRoomContents(centerPanel, gary, player, garySprite, refresh);
                 mainPanel.add(centerPanel, BorderLayout.CENTER);
 
                 // add everything into the card container to hide until we need to show them
@@ -80,7 +82,11 @@ public class Menu {
 
                 // add the navigation buttons to the nav bar to switch between rooms
                 JButton navButton = new JButton(roomName);
-                navButton.addActionListener(e -> cardLayout.show(cardContainer, roomName));
+                navButton.addActionListener(e -> {
+                    garySprite.resetToIdle(); // reset what gary was doing when switching rooms
+                    cardLayout.show(cardContainer, roomName);
+                    cardContainer.repaint();
+                });
                 navBar.add(navButton);
             }
 

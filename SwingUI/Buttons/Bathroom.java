@@ -1,6 +1,8 @@
 package SwingUI.Buttons;
 
 import Interfaces.Room;
+import SwingUI.sprite;
+
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import model.GameConfig;
@@ -16,10 +18,11 @@ public class Bathroom implements Room {
     }
 
     @Override
-    public void buildRoomContents(JPanel centerPanel, Pet pet, Player player, Runnable refresh) {
+    public void buildRoomContents(JPanel centerPanel, Pet pet, Player player, sprite Gary, Runnable refresh) {
         JButton bathBtn = new JButton("Give Bath");
         bathBtn.addActionListener(e -> {
             pet.changeClean(GameConfig.BATH_BONUS);
+            Gary.performAction("GaryIdle.jpg", GameConfig.BATH_X, GameConfig.BATH_Y, GameConfig.BATH_DURATION_MS, refresh);
             refresh.run();
         });
         centerPanel.add(bathBtn);

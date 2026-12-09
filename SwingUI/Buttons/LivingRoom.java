@@ -1,6 +1,8 @@
 package SwingUI.Buttons;
 
 import Interfaces.Room;
+import SwingUI.sprite;
+
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -23,7 +25,7 @@ public class LivingRoom implements Room {
     //They won't show up until we go to this room
     //(The living room by default shows up first, so in this case it will show up)
     @Override
-    public void buildRoomContents(JPanel centerPanel, Pet pet, Player player, Runnable refresh) {
+    public void buildRoomContents(JPanel centerPanel, Pet pet, Player player, sprite Gary, Runnable refresh) {
         //One button per food, made in a loop (polymorphism: all are Food)
         Food[] menu = { new SnailFood(), new KelpTreat() };
         for (Food food : menu) {
@@ -31,6 +33,9 @@ public class LivingRoom implements Room {
             btn.addActionListener(e -> {
                 if (!player.feed(pet, food)) {
                     JOptionPane.showMessageDialog(centerPanel, "Not enough coins!");
+                }
+                else {
+                    Gary.performAction("garyEat.png", GameConfig.EAT_X, GameConfig.EAT_Y, GameConfig.EAT_DURATION_MS, refresh);
                 }
                 refresh.run(); //Update the numbers on screen
             });
